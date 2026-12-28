@@ -32,7 +32,7 @@ WORKDIR /app
 COPY --from=builder /wheels /wheels
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        curl \
+        curl libbrotli1 \
  && rm -rf /var/lib/apt/lists/*
 
 RUN pip install --no-cache-dir /wheels/*.whl \
